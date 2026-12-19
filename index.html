@@ -1,19 +1,190 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>Welcome to my website!</title>
-<style>
-html { color-scheme: light dark; }
-body { width: 35em; margin: 0 auto;
-font-family: Tahoma, Verdana, Arial, sans-serif; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一个记录思考与生活的个人博客</title>
+  <meta name="description" content="一个关于前端开发与记录的个人博客。">
+  <meta name="keywords" content="个人博客">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<h1>欢迎来到我的网站!</h1>
-<p>The website is running on GitHub Pages!<p>
-<p>如果你看到这里，想必你应该是我的朋友。</p>
 
-<p><em>Thank you for reading.</em></p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">章</span>
+        <span class="brand-name">章恒睿的个人博客</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" class="active">首页</a>
+        <a href="posts.html">文章</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="badges">
+          <span class="badge">个人博客</span>
+          <span class="badge">前端</span>
+	  <span class="badge">欢迎各位</span>
+        </div>
+        <h1 class="hero-title">记录、思考，<br><span class="grad">慢慢生长</span></h1>
+        <p class="hero-sub">
+          这里是我的个人博客——写一些关于前端开发的技术笔记。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="posts.html">浏览全部文章</a>
+          <a class="btn btn-ghost btn-lg" href="about.html">关于我</a>
+        </div>
+        <p class="hero-note">纯 HTML + CSS 构建，无任何 JavaScript 依赖</p>
+      </div>
+    </section>
+
+    <!-- 精选文章 -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Featured</span>
+          <h2 class="section-title">精选文章</h2>
+          <p class="section-desc">最近写下的几篇。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-cover">01</div>
+            <div class="card-meta">
+              <span class="tag">前端</span>
+              <span>2026-12-12</span>
+            </div>
+            <h3><a href="articles/css-layout-notes.html">用现代 CSS 写出更简单的响应式布局</a></h3>
+            <p>Grid 与 Flexbox 已经足够强大，很多场景不再需要媒体查询和复杂嵌套。</p>
+            <a class="card-link" href="articles/css-layout-notes.html">阅读全文 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最新文章 -->
+    <section class="section section-alt" id="latest">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Latest</span>
+          <h2 class="section-title">最新更新</h2>
+          <p class="section-desc">按时间倒序排列的近期文章。</p>
+        </div>
+        <div class="post-list">
+          <article class="post-item">
+            <div>
+              <h3><a href="articles/css-layout-notes.html">用现代 CSS 写出更简单的响应式布局</a></h3>
+              <p>整理一下这两年常用的布局技巧：Grid 自动填充、容器查询与逻辑属性。</p>
+              <div class="post-meta">
+                <span class="tag">前端</span>
+                <span>约 8 分钟阅读</span>
+              </div>
+            </div>
+            <time class="post-date" datetime="2026-12-12">2026-12-12</time>
+          </article>
+
+          <article class="post-item">
+            <div>
+              <h3><a href="posts.html">查看全部文章归档</a></h3>
+              <p>按年份整理的所有文章，持续更新。</p>
+              <div class="post-meta">
+                <span class="tag">归档</span>
+              </div>
+            </div>
+            <time class="post-date" datetime="2026-12-19">全部</time>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据 -->
+    <section class="section">
+      <div class="container">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">3</div>
+            <div class="stat-label">已发布文章</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">0</div>
+            <div class="stat-label">JavaScript 依赖</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 标签 -->
+    <section class="section section-alt" id="topics">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Topics</span>
+          <h2 class="section-title">常写的主题</h2>
+          <p class="section-desc">点开标签，看看相关的文章。</p>
+        </div>
+        <div class="tag-cloud">
+          <a href="posts.html#frontend">前端 <span class="count">1</span></a>
+          <a href="posts.html#tool">效率工具 <span class="count">0</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2>保持好奇，持续记录</h2>
+          <p>如果这里的内容对你有一点点帮助，欢迎常来看看。</p>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a class="btn btn-primary btn-lg" href="posts.html">开始阅读</a>
+            <a class="btn btn-ghost btn-lg" href="about.html">认识一下我</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark">章</span>
+            <span>个人博客</span>
+          </div>
+          <p class="footer-desc">记录、思考、慢慢生长——一个用 HTML 与 CSS 手写的个人博客。</p>
+        </div>
+        <div>
+          <h4>站点</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">关于我</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>文章</h4>
+          <ul>
+            <li><a href="articles/css-layout-notes.html">现代 CSS 布局笔记</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>主题</h4>
+          <ul>
+            <li><a href="posts.html#frontend">前端</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 章恒睿的个人博客</span>
+        <span>本网站为纯静态页面，不含 JavaScript。</span>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
