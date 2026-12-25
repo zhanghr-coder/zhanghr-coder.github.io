@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用 CSS 变量搭建可维护的设计系统 - 拾光笔记</title>
+  <meta name="description" content="把颜色、圆角、阴影和间距收拢到一组 CSS 变量里，让整站风格改一处即可生效。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">拾</span>
+        <span>拾光笔记</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="posts.html" class="active">文章</a></li>
+        <li><a href="about.html">关于我</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅色">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta" href="about.html">联系我</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section article-head">
+      <div class="container narrow">
+        <div class="post-meta">
+          <span class="tag">前端</span>
+          <time datetime="2026-12-18">2026-12-18</time>
+          <span class="dot">·</span>
+          <span>6 分钟阅读</span>
+        </div>
+        <h1 class="article-title">用 CSS 变量搭建可维护的设计系统</h1>
+        <p class="article-lead">颜色、圆角、阴影、间距，这些散落在样式表里的小决定，最后都会变成维护成本。用一套变量把它们收拢起来，改一处就能换掉整站风格。</p>
+        <div class="article-author">
+          <span class="avatar">拾</span>
+          <span><strong>拾光</strong>发布于 2026 年 12 月 18 日</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-body" style="padding-top:0;">
+      <div class="container narrow">
+        <div class="prose">
+          <p>刚开始写样式的时候，我喜欢直接在属性里写具体值：<code>#2563eb</code>、<code>16px</code>、<code>0 10px 30px rgba(0,0,0,.1)</code>。写的时候很爽，改的时候很痛——想换一个主色，得在几百行里逐个查找替换，还常常漏掉一两处。</p>
+
+          <h2>为什么需要变量</h2>
+          <p>设计系统听起来是个很重的词，但它的本质其实很朴素：<strong>把「决定」和「使用」分开</strong>。颜色是什么、圆角多大，这些是决定；某个按钮用什么颜色、卡片用多大圆角，这些是使用。决定只应该在一个地方被定义。</p>
+          <p>CSS 自定义属性（大家习惯叫 CSS 变量）正好提供了这个能力。它不需要预处理器，浏览器原生支持，还能在运行时动态修改。</p>
+
+          <h2>先定义一套基础变量</h2>
+          <p>把最常用的几类值抽出来：颜色、圆角、阴影、间距和字体。命名不用追求花哨，清楚比聪明重要。</p>
+
+          <pre><code>:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-2: #475569;
+  --border: #e2e8f0;
+
+  --primary: #2563eb;
+  --grad: linear-gradient(120deg, #2563eb, #7c3aed);
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, .18);
+}</code></pre>
+
+          <h2>深浅色主题只需要换一组值</h2>
+          <p>这是变量最舒服的地方。把深色模式写成另一组同名变量，挂在 <code>html[data-theme="dark"]</code> 上，其余所有组件样式一行都不用动。</p>
+
+          <pre><code>html[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #131c31;
+  --text: #e8eefb;
+  --text-2: #a7b6cf;
+  --border: #24314b;
+  --primary: #5b8cff;
+}</code></pre>
+
+          <p>组件里统一使用 <code>var(--surface)</code>、<code>var(--text)</code>，切换主题时只要改一个属性，整站立刻换装。切换逻辑也很简单，几行 JavaScript 就够了：</p>
+
+          <pre><code>const root = document.documentElement;
+const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+if (next === 'dark') root.setAttribute('data-theme', 'dark');
+else root.removeAttribute('data-theme');
+localStorage.setItem('theme', next);</code></pre>
+
+          <h2>几个实践中的小建议</h2>
+          <ul>
+            <li><strong>按用途命名，而不是按外观。</strong><code>--text-2</code> 比 <code>--gray-500</code> 更耐改，因为将来把灰色换成蓝灰时名字依然成立。</li>
+            <li><strong>变量只放「会被复用」的值。</strong>一次性的魔法数字没必要变量化，否则只是把简单问题变复杂。</li>
+            <li><strong>给变量留一点层次。</strong>基础色板一层、语义色一层，改主题时只动语义层。</li>
+            <li><strong>善用 <code>color-mix()</code>。</strong>像浅色标签背景这种半透明效果，用 <code>color-mix(in srgb, var(--primary) 10%, transparent)</code> 就能自动跟随主题。</li>
+          </ul>
+
+          <blockquote>
+            <p>好的设计系统不是一次性设计出来的，而是在一次次修改中慢慢收敛出来的。变量给了你「改得起」的底气。</p>
+          </blockquote>
+
+          <h2>写在最后</h2>
+          <p>这个博客本身就是这套做法的产物：整站只有一份 <code>style.css</code>，颜色和圆角都来自同一组变量。改一个主色，首页、文章页、关于页会一起变。这种确定性，会让人更愿意动手去调整细节。</p>
+          <p>如果你也在维护自己的小站点，不妨从抽出五个变量开始试试。</p>
+        </div>
+
+        <nav class="post-nav">
+          <a href="posts.html"><span>返回列表</span><strong>← 全部文章</strong></a>
+          <a href="post-2.html" style="text-align:right;"><span>下一篇</span><strong>从零搭一个纯静态博客 →</strong></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark">拾</span>
+            <span>拾光笔记</span>
+          </div>
+          <p class="footer-desc">一个记录前端实践、阅读思考与日常感悟的个人博客。慢慢写，认真写。</p>
+        </div>
+        <div>
+          <h4>导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="posts.html">全部文章</a></li>
+            <li><a href="about.html">关于我</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>分类</h4>
+          <ul>
+            <li><a href="posts.html">前端开发</a></li>
+            <li><a href="posts.html">实践经验</a></li>
+            <li><a href="posts.html">阅读随笔</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系</h4>
+          <ul>
+            <li><a href="about.html">给我留言</a></li>
+            <li><a href="about.html">友情链接</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 拾光笔记 · 保留所有权利</span>
+        <span>由 HTML / CSS / JavaScript 手工搭建 · 无需构建工具</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

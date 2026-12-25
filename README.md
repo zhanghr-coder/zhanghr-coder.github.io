@@ -1,1 +1,2 @@
-# GitHub Pages By zhanghr-coder
+# 关于这个网站
+一个关于开发、工具与思考的个人博客，记录日常学习中的点滴收获。

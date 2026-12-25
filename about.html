@@ -1,125 +1,190 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>关于我</title>
-  <meta name="description" content="关于我：前端开发者。">
-  <link rel="stylesheet" href="css/style.css">
+  <title>关于我 - 章恒睿的个人博客</title>
+  <meta name="description" content="关于作者：一位喜欢前端、设计与阅读的普通人。">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="nav">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark">章</span>
-        <span class="brand-name">章恒睿的个人博客</span>
+        <span>个人博客</span>
       </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="index.html">首页</a>
-        <a href="posts.html">文章</a>
-        <a href="about.html" class="active">关于</a>
-      </nav>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="posts.html">文章</a></li>
+        <li><a href="about.html" class="active">关于我</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅色">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
+          </svg>
+        </button>
+        <a class="btn btn-primary nav-cta" href="https://github.com/zhanghr-coder">访问 GitHub</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="page-head">
-      <div class="container">
-        <span class="kicker">About</span>
-        <h1>关于我</h1>
-        <p>一个喜欢把想法写下来的人。</p>
+    <section class="hero" style="padding:64px 0 40px;">
+      <div class="hero-inner">
+        <span class="kicker">About me</span>
+        <h1 class="hero-title" style="font-size:clamp(28px,4.4vw,44px);">关于我</h1>
+        <p class="hero-sub" style="margin-bottom:0;">一个脚踏实地、有追求的人。</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 24px;">
+    <section class="section" style="padding-top:20px;">
       <div class="container">
         <div class="about-grid">
-
-          <aside class="profile-card">
-            <div class="avatar">章</div>
+          <aside class="card profile-card reveal">
+            <div class="profile-avatar">章</div>
             <h2>章恒睿</h2>
-            <p class="profile-role">前端开发者</p>
-            <p style="color: var(--text-2); font-size: 14px; margin: 0;">
-              相信持续记录的力量，喜欢把复杂的事情讲简单。
-            </p>
-            <div class="profile-links">
-              <a href="posts.html">查看我的文章</a>
-              <a href="zhr2014.07.31@petalmail.com">邮件联系</a>
-              <a href="index.html">返回首页</a>
+            <p class="profile-role">前后端开发者</p>
+            <p style="color:var(--text-2); font-size:14.3px;">喜欢干净的界面、清晰的代码，以及能让人静下来的文字。</p>
+            <div class="skill-list" style="justify-content:center;">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">C++</span>
+            </div>
+            <div class="social-links">
+              <a href="index.html" aria-label="首页">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <path d="M9 22V12h6v10" />
+                </svg>
+              </a>
+              <a href="posts.html" aria-label="文章">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </a>
+              <a href="about.html" aria-label="关于">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </a>
             </div>
           </aside>
 
-          <div class="about-content">
-            <h2>你好，我是章恒睿</h2>
-            <p>
-              我是一名前端开发者，日常工作是与 HTML、CSS 和组件库打交道。
-              这是我的个人博客。
-            </p>
-            <p>
-              这里的文章大致都为<strong>前端技术笔记</strong>。写得不一定深，但都是自己认真想过的东西。
-            </p>
+          <div>
+            <div class="card reveal" style="margin-bottom:22px;">
+              <h3>你好，我是章恒睿</h3>
+              <p>技术更新很快，但「把事情讲清楚」的能力一直稀缺，所以想把踩过的坑、想明白的道理都留下来。</p>
+              <p style="margin-bottom:0;">如果你也在做类似的事，或者只是路过，都欢迎随便逛逛。</p>
+            </div>
 
-            <h2>常见问题</h2>
-            <div class="faq-list" style="margin: 0;">
-              <details class="faq-item" open>
-                <summary>这个博客是怎么搭建的？</summary>
-                <div class="faq-body">
-                  纯手写的静态 HTML 与 CSS，没有使用任何 JavaScript。
-                  结构简单、加载快，也方便自己随时改样式。
-                </div>
-              </details>
-              <details class="faq-item">
-                <summary>可以转载文章吗？</summary>
-                <div class="faq-body">
-                  欢迎转载，请注明出处并附上原文链接。
-                </div>
-              </details>
-              <details class="faq-item">
-                <summary>怎么联系你？</summary>
-                <div class="faq-body">
-                  可以发送邮件到我的邮箱，或者在文章下留言交流。
-                </div>
-              </details>
+            <div class="card reveal" style="margin-bottom:22px;">
+              <h3>我在做些什么</h3>
+              <ul style="color:var(--text-2); font-size:14.8px; margin:8px 0 0 20px; display:grid; gap:8px;">
+                <li>用最朴素的 HTML / CSS / JavaScript 打磨这个博客</li>
+                <li>整理一份自己的设计变量与组件规范</li>
+                <li>备战CSP-J/S</li>
+                <li>偶尔写点与代码无关的生活记录</li>
+              </ul>
+            </div>
+
+            <div class="card reveal">
+              <h3>一点经历</h3>
+              <ul class="timeline" style="margin-top:16px;">
+                <li>
+                  <time datetime="2026">2026</time>
+                  <h3>开始认真写这个博客</h3>
+                  <p>把笔记收拢成一个站点，决定长期写下去。</p>
+                </li>
+                <li>
+                  <time datetime="2025">2025</time>
+                  <h3>专注前端开发</h3>
+                  <p>从页面实现到设计系统，慢慢找到自己喜欢的方向。</p>
+                </li>
+              </ul>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>欢迎来洛谷找我！</h2>
+          <p>关于文章内容、技术问题，或者只是想打个招呼，都可以来信。（test6zhr）</p>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a class="btn btn-primary btn-lg" href="posts.html">先去看看文章</a>
+            <a class="btn btn-ghost btn-lg" href="index.html">返回首页</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <span class="brand-mark">章</span>
-            <span>个人博客</span>
+            <span class="brand-mark">拾</span>
+            <span>拾光笔记</span>
           </div>
-          <p class="footer-desc">记录、思考、慢慢生长——一个用 HTML 与 CSS 手写的个人博客。</p>
+          <p class="footer-desc">一个记录前端实践、阅读思考与日常感悟的个人博客。慢慢写，认真写。</p>
         </div>
         <div>
-          <h4>站点</h4>
+          <h4>导航</h4>
           <ul>
             <li><a href="index.html">首页</a></li>
-            <li><a href="posts.html">文章归档</a></li>
+            <li><a href="posts.html">全部文章</a></li>
             <li><a href="about.html">关于我</a></li>
           </ul>
         </div>
         <div>
-          <h4>主题</h4>
+          <h4>联系</h4>
           <ul>
-            <li><a href="posts.html#frontend">前端</a></li>
+            <li><a href="about.html">给我留言</a></li>
+            <li><a href="https://github.com/zhanghr-coder">GitHub</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 章恒睿的个人博客</span>
-        <span>本网站为纯静态页面，不含 JavaScript。</span>
+        <span>© <span data-year>2026</span> 章恒睿 · 保留所有权利</span>
+        <span>由 HTML / CSS / JavaScript 手工搭建</span>
       </div>
     </div>
   </footer>
 
+  <button class="back-top" id="backTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
+
 </html>

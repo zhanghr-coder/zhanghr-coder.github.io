@@ -1,26 +1,48 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一个记录思考与生活的个人博客</title>
-  <meta name="description" content="一个关于前端开发与记录的个人博客。">
-  <meta name="keywords" content="个人博客">
-  <link rel="stylesheet" href="css/style.css">
+  <title>首页 - 章恒睿的个人博客</title>
+  <meta name="description" content="一个关于开发、工具与思考的个人博客，记录日常学习中的点滴收获。">
+  <meta name="keywords" content="个人博客,前端开发,效率">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="nav">
+    <div class="nav-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark">章</span>
-        <span class="brand-name">章恒睿的个人博客</span>
+        <span>个人博客</span>
       </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="index.html" class="active">首页</a>
-        <a href="posts.html">文章</a>
-        <a href="about.html">关于</a>
-      </nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="posts.html">文章</a></li>
+        <li><a href="about.html">关于我</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅色">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
+          </svg>
+        </button>
+        <a class="btn btn-primary nav-cta" href="https://github.com/zhanghr-coder">访问 GitHub</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -28,42 +50,61 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-inner">
-        <div class="badges">
-          <span class="badge">个人博客</span>
-          <span class="badge">前端</span>
-	  <span class="badge">欢迎各位</span>
+        <div class="hero-badges">
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            持续更新中
+          </span>
+          <span class="badge">前端 · 设计 · 阅读</span>
+          <span class="badge">纯静态站点</span>
         </div>
-        <h1 class="hero-title">记录、思考，<br><span class="grad">慢慢生长</span></h1>
+        <h1 class="hero-title">记录思考与<br><span class="grad">代码生活的点滴</span></h1>
         <p class="hero-sub">
-          这里是我的个人博客——写一些关于前端开发的技术笔记。
+          <strong>个人博客</strong>——一个写给自己的角落。这里存放着我在前端开发中的实践笔记、
+          对好设计的一点观察，以及那些读完书之后不想忘记的想法。
+          不求篇幅，只求真实。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="posts.html">浏览全部文章</a>
-          <a class="btn btn-ghost btn-lg" href="about.html">关于我</a>
+          <a class="btn btn-primary btn-lg" href="posts.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            浏览全部文章
+          </a>
+          <a class="btn btn-ghost btn-lg" href="about.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            关于我
+          </a>
         </div>
-        <p class="hero-note">纯 HTML + CSS 构建，无任何 JavaScript 依赖</p>
+        <p class="hero-note">用 HTML / CSS / JavaScript 手写而成 · <a href="posts.html">从第一篇文章开始读 →</a></p>
       </div>
     </section>
 
-    <!-- 精选文章 -->
-    <section class="section" id="featured">
+    <!-- 数据概览 -->
+    <section class="section" style="padding-top:0;">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker">Featured</span>
-          <h2 class="section-title">精选文章</h2>
-          <p class="section-desc">最近写下的几篇。</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-cover">01</div>
-            <div class="card-meta">
-              <span class="tag">前端</span>
-              <span>2026-12-12</span>
-            </div>
-            <h3><a href="articles/css-layout-notes.html">用现代 CSS 写出更简单的响应式布局</a></h3>
-            <p>Grid 与 Flexbox 已经足够强大，很多场景不再需要媒体查询和复杂嵌套。</p>
-            <a class="card-link" href="articles/css-layout-notes.html">阅读全文 →</a>
-          </article>
+        <div class="stat-row reveal">
+          <div class="stat">
+            <div class="stat-num">1</div>
+            <div class="stat-label">已发布文章</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">1</div>
+            <div class="stat-label">内容分类</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">纯手工编写</div>
+          </div>
         </div>
       </div>
     </section>
@@ -71,85 +112,98 @@
     <!-- 最新文章 -->
     <section class="section section-alt" id="latest">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker">Latest</span>
-          <h2 class="section-title">最新更新</h2>
-          <p class="section-desc">按时间倒序排列的近期文章。</p>
+        <div class="section-head reveal">
+          <span class="kicker">Latest posts</span>
+          <h2 class="section-title">最近写下的几篇</h2>
+          <p class="section-desc">都是一些真实踩过的坑和想明白的道理，希望对你也有点用。</p>
         </div>
-        <div class="post-list">
-          <article class="post-item">
-            <div>
-              <h3><a href="articles/css-layout-notes.html">用现代 CSS 写出更简单的响应式布局</a></h3>
-              <p>整理一下这两年常用的布局技巧：Grid 自动填充、容器查询与逻辑属性。</p>
+
+        <div class="grid-posts">
+          <article class="card post-card reveal">
+            <a class="post-cover cover-1" href="post-1.html" aria-label="用 CSS 变量搭建可维护的设计系统">
+              <span class="cover-tag">CSS</span>
+            </a>
+            <div class="post-body">
               <div class="post-meta">
                 <span class="tag">前端</span>
-                <span>约 8 分钟阅读</span>
+                <time datetime="2026-12-18">2026-12-18</time>
+                <span class="dot">·</span>
+                <span>6 分钟阅读</span>
               </div>
+              <h3><a href="post-1.html">用 CSS 变量搭建可维护的设计系统</a></h3>
+              <p>颜色、圆角、阴影、间距，这些散落在样式表里的小决定，最后都会变成维护成本。用一套变量把它们收拢起来，改一处就能换掉整站风格。</p>
+              <a class="read-more" href="post-1.html">阅读全文 →</a>
             </div>
-            <time class="post-date" datetime="2026-12-12">2026-12-12</time>
-          </article>
-
-          <article class="post-item">
-            <div>
-              <h3><a href="posts.html">查看全部文章归档</a></h3>
-              <p>按年份整理的所有文章，持续更新。</p>
-              <div class="post-meta">
-                <span class="tag">归档</span>
-              </div>
-            </div>
-            <time class="post-date" datetime="2026-12-19">全部</time>
           </article>
         </div>
+
+        <p style="text-align:center; margin-top:36px;" class="reveal">
+          <a class="btn btn-ghost" href="posts.html">查看全部文章 →</a>
+        </p>
       </div>
     </section>
 
-    <!-- 数据 -->
-    <section class="section">
+    <!-- 关于这个博客 -->
+    <section class="section" id="about-blog">
       <div class="container">
-        <div class="stat-row">
-          <div class="stat">
-            <div class="stat-num">3</div>
-            <div class="stat-label">已发布文章</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">0</div>
-            <div class="stat-label">JavaScript 依赖</div>
-          </div>
+        <div class="section-head reveal">
+          <span class="kicker">About this blog</span>
+          <h2 class="section-title">这个博客是怎么搭起来的</h2>
+          <p class="section-desc">没有花哨的框架，只有三样东西：结构清晰的 HTML、集中管理的 CSS，还有一点点 JavaScript。</p>
         </div>
-      </div>
-    </section>
-
-    <!-- 标签 -->
-    <section class="section section-alt" id="topics">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Topics</span>
-          <h2 class="section-title">常写的主题</h2>
-          <p class="section-desc">点开标签，看看相关的文章。</p>
-        </div>
-        <div class="tag-cloud">
-          <a href="posts.html#frontend">前端 <span class="count">1</span></a>
-          <a href="posts.html#tool">效率工具 <span class="count">0</span></a>
+        <div class="grid-3">
+          <div class="card reveal">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M9 13h6M9 17h6" />
+              </svg>
+            </div>
+            <h3>语义化 HTML</h3>
+            <p>首页、文章列表、正文、关于页各自独立成文件，导航和页脚结构统一，改一处样式全站生效。</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 2 2 7l10 5 10-5-10-5z" />
+                <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h3>变量驱动的 CSS</h3>
+            <p>颜色、圆角、阴影全部抽成 CSS 变量，深浅色主题只需切换一组变量值，不用重写任何组件。</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+              </svg>
+            </div>
+            <h3>克制的 JavaScript</h3>
+            <p>只做四件事：切换主题、移动端菜单、滚动显现、文章筛选搜索。没有依赖，也没有构建步骤。</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="section">
+    <section class="section" style="padding-top:0;">
       <div class="container">
-        <div class="cta-band">
-          <h2>保持好奇，持续记录</h2>
-          <p>如果这里的内容对你有一点点帮助，欢迎常来看看。</p>
+        <div class="cta-band reveal">
+          <h2>如果这些文字对你有帮助</h2>
+          <p>欢迎从任意一篇开始读起，也欢迎把你的想法告诉我。</p>
           <div class="hero-actions" style="margin-bottom:0;">
             <a class="btn btn-primary btn-lg" href="posts.html">开始阅读</a>
-            <a class="btn btn-ghost btn-lg" href="about.html">认识一下我</a>
+            <a class="btn btn-ghost btn-lg" href="about.html">认识一下作者</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -157,34 +211,39 @@
             <span class="brand-mark">章</span>
             <span>个人博客</span>
           </div>
-          <p class="footer-desc">记录、思考、慢慢生长——一个用 HTML 与 CSS 手写的个人博客。</p>
+          <p class="footer-desc">一个记录前端实践、阅读思考与日常感悟的个人博客。慢慢写，认真写。</p>
         </div>
         <div>
-          <h4>站点</h4>
+          <h4>导航</h4>
           <ul>
             <li><a href="index.html">首页</a></li>
+            <li><a href="posts.html">全部文章</a></li>
             <li><a href="about.html">关于我</a></li>
           </ul>
         </div>
         <div>
-          <h4>文章</h4>
+          <h4>联系</h4>
           <ul>
-            <li><a href="articles/css-layout-notes.html">现代 CSS 布局笔记</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>主题</h4>
-          <ul>
-            <li><a href="posts.html#frontend">前端</a></li>
+            <li><a href="about.html">给我留言</a></li>
+            <li><a href="https://github.com/zhanghr-coder">GitHub</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 章恒睿的个人博客</span>
-        <span>本网站为纯静态页面，不含 JavaScript。</span>
+        <span>© <span data-year>2026</span> 章恒睿 · 保留所有权利</span>
+        <span>由 HTML / CSS / JavaScript 手工搭建</span>
       </div>
     </div>
   </footer>
 
+  <button class="back-top" id="backTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
+
 </html>
